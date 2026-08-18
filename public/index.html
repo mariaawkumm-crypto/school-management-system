@@ -1,394 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>School Management System</title>
 
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
-
+  <body>
     <!-- Navbar -->
     <nav class="navbar">
+      <div class="logo">🎓 SchoolMS</div>
 
-        <div class="logo">
-            🎓 SchoolMS
-        </div>
-
-        <div class="nav-links">
-            <button onclick="showSection('dashboard')">Dashboard</button>
-            <button onclick="showSection('students')">Students</button>
-            <button onclick="showSection('teachers')">Teachers</button>
-        </div>
-
+      <div class="nav-links">
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('students')">Students</button>
+        <button onclick="showSection('teachers')">Teachers</button>
+      </div>
     </nav>
-
 
     <!-- Main Container -->
     <main class="container">
+      <!-- ================= DASHBOARD ================= -->
 
+      <section id="dashboard" class="page-section">
+        <div class="welcome">
+          <span class="badge">School Management System</span>
 
-        <!-- ================= DASHBOARD ================= -->
+          <h1>
+            Manage Your School
+            <span>Simply & Easily</span>
+          </h1>
 
-        <section id="dashboard" class="page-section">
+          <p>
+            Manage students and teachers from one simple and organized
+            dashboard.
+          </p>
+        </div>
 
-            <div class="welcome">
-                <span class="badge">School Management System</span>
+        <!-- Statistics -->
 
-                <h1>
-                    Manage Your School
-                    <span>Simply & Easily</span>
-                </h1>
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🎓</div>
 
-                <p>
-                    Manage students and teachers from one simple
-                    and organized dashboard.
-                </p>
+            <div>
+              <p>Total Students</p>
+              <h2 id="studentCount">0</h2>
             </div>
+          </div>
 
+          <div class="stat-card">
+            <div class="stat-icon teacher">👩‍🏫</div>
 
-            <!-- Statistics -->
-
-            <div class="stats-container">
-
-                <div class="stat-card">
-
-                    <div class="stat-icon">
-                        👨‍🎓
-                    </div>
-
-                    <div>
-                        <p>Total Students</p>
-                        <h2 id="studentCount">0</h2>
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-icon teacher">
-                        👩‍🏫
-                    </div>
-
-                    <div>
-                        <p>Total Teachers</p>
-                        <h2 id="teacherCount">0</h2>
-                    </div>
-
-                </div>
-
+            <div>
+              <p>Total Teachers</p>
+              <h2 id="teacherCount">0</h2>
             </div>
+          </div>
+        </div>
 
+        <!-- Search Section -->
+        <section class="search-section">
+          <h2>Search Student or Teacher</h2>
 
-            <!-- Quick Actions -->
+          <div class="search-box">
+            <input
+              type="text"
+              id="globalSearch"
+              placeholder="Search by name, roll no, CNIC or subject..."
+            />
 
-            <div class="quick-section">
+            <button onclick="searchRecords()">Search</button>
+          </div>
 
-                <h2>Quick Actions</h2>
-
-                <div class="quick-cards">
-
-                    <div class="quick-card">
-
-                        <div class="quick-icon">
-                            👨‍🎓
-                        </div>
-
-                        <h3>Students</h3>
-
-                        <p>
-                            Add and manage student records.
-                        </p>
-
-                        <button onclick="showSection('students')">
-                            Manage Students →
-                        </button>
-
-                    </div>
-
-
-                    <div class="quick-card">
-
-                        <div class="quick-icon teacher">
-                            👩‍🏫
-                        </div>
-
-                        <h3>Teachers</h3>
-
-                        <p>
-                            Add and manage teacher records.
-                        </p>
-
-                        <button onclick="showSection('teachers')">
-                            Manage Teachers →
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+          <div id="searchResults"></div>
         </section>
 
+        <!-- Quick Actions -->
 
+        <div class="quick-section">
+          <h2>Quick Actions</h2>
 
-        <!-- ================= STUDENTS ================= -->
+          <div class="quick-cards">
+            <div class="quick-card">
+              <div class="quick-icon">👨‍🎓</div>
 
-        <section id="students" class="page-section hidden">
+              <h3>Students</h3>
 
-            <div class="page-heading">
+              <p>Add and manage student records.</p>
 
-                <div>
-                    <span class="badge">Student Management</span>
-
-                    <h1>Students</h1>
-
-                    <p>
-                        Add and manage student information.
-                    </p>
-                </div>
-
+              <button onclick="showSection('students')">
+                Manage Students →
+              </button>
             </div>
 
+            <div class="quick-card">
+              <div class="quick-icon teacher">👩‍🏫</div>
 
-            <!-- Student Form -->
+              <h3>Teachers</h3>
 
-            <div class="form-card">
+              <p>Add and manage teacher records.</p>
 
-                <h2>Add New Student</h2>
+              <button onclick="showSection('teachers')">
+                Manage Teachers →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <form id="studentForm">
+      <!-- ================= STUDENTS ================= -->
 
-                    <div class="form-group">
+      <section id="students" class="page-section hidden">
+        <div class="page-heading">
+          <div>
+            <span class="badge">Student Management</span>
 
-                        <label>Student Name</label>
+            <h1>Students</h1>
 
-                        <input
-                            type="text"
-                            id="studentName"
-                            placeholder="Enter student name"
-                            required
-                        >
+            <p>Add and manage student information.</p>
+          </div>
+        </div>
 
-                    </div>
+        <!-- Student Form -->
 
+        <div class="form-card">
+          <h2>Add New Student</h2>
 
-                    <div class="form-group">
+          <form id="studentForm">
+            <div class="form-group">
+              <label>Student Name</label>
 
-                        <label>Roll No</label>
-
-                        <input
-                            type="text"
-                            id="studentRollNo"
-                            placeholder="Enter roll number"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>Class</label>
-
-                        <input
-                            type="text"
-                            id="studentClass"
-                            placeholder="Enter class"
-                            required
-                        >
-
-                    </div>
-
-
-                    <button type="submit" class="primary-btn">
-                        + Add Student
-                    </button>
-
-                </form>
-
+              <input
+                type="text"
+                id="studentName"
+                placeholder="Enter student name"
+                required
+              />
             </div>
 
+            <div class="form-group">
+              <label>Roll No</label>
 
-            <!-- Students Table -->
-
-            <div class="table-card">
-
-                <div class="table-heading">
-
-                    <div>
-                        <h2>Student List</h2>
-                        <p>All registered students</p>
-                    </div>
-
-                </div>
-
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Roll No</th>
-                                <th>Class</th>
-                                <th>Action</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="studentsTableBody">
-
-                            <!-- Students will appear here -->
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+              <input
+                type="text"
+                id="studentRollNo"
+                placeholder="Enter roll number"
+                required
+              />
             </div>
 
-        </section>
+            <div class="form-group">
+              <label>Class</label>
 
-
-
-        <!-- ================= TEACHERS ================= -->
-
-        <section id="teachers" class="page-section hidden">
-
-            <div class="page-heading">
-
-                <div>
-                    <span class="badge">Teacher Management</span>
-
-                    <h1>Teachers</h1>
-
-                    <p>
-                        Add and manage teacher information.
-                    </p>
-                </div>
-
+              <input
+                type="text"
+                id="studentClass"
+                placeholder="Enter class"
+                required
+              />
             </div>
 
+            <button type="submit" class="primary-btn">+ Add Student</button>
+          </form>
+        </div>
 
-            <!-- Teacher Form -->
+        <!-- Students Table -->
 
-            <div class="form-card">
+        <div class="table-card">
+          <div class="table-heading">
+            <div>
+              <h2>Student List</h2>
+              <p>All registered students</p>
+            </div>
+          </div>
 
-                <h2>Add New Teacher</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Roll No</th>
+                  <th>Class</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
 
-                <form id="teacherForm">
+              <tbody id="studentsTableBody">
+                <!-- Students will appear here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-                    <div class="form-group">
+      <!-- ================= TEACHERS ================= -->
 
-                        <label>Teacher Name</label>
+      <section id="teachers" class="page-section hidden">
+        <div class="page-heading">
+          <div>
+            <span class="badge">Teacher Management</span>
 
-                        <input
-                            type="text"
-                            id="teacherName"
-                            placeholder="Enter teacher name"
-                            required
-                        >
+            <h1>Teachers</h1>
 
-                    </div>
+            <p>Add and manage teacher information.</p>
+          </div>
+        </div>
 
+        <!-- Teacher Form -->
 
-                    <div class="form-group">
+        <div class="form-card">
+          <h2>Add New Teacher</h2>
 
-                        <label>CNIC</label>
+          <form id="teacherForm">
+            <div class="form-group">
+              <label>Teacher Name</label>
 
-                        <input
-                            type="text"
-                            id="teacherCnic"
-                            placeholder="Enter CNIC"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>Subject</label>
-
-                        <input
-                            type="text"
-                            id="teacherSubject"
-                            placeholder="Enter subject"
-                            required
-                        >
-
-                    </div>
-
-
-                    <button type="submit" class="primary-btn">
-                        + Add Teacher
-                    </button>
-
-                </form>
-
+              <input
+                type="text"
+                id="teacherName"
+                placeholder="Enter teacher name"
+                required
+              />
             </div>
 
+            <div class="form-group">
+              <label>CNIC</label>
 
-            <!-- Teachers Table -->
-
-            <div class="table-card">
-
-                <div class="table-heading">
-
-                    <div>
-                        <h2>Teacher List</h2>
-                        <p>All registered teachers</p>
-                    </div>
-
-                </div>
-
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>CNIC</th>
-                                <th>Subject</th>
-                                <th>Action</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="teachersTableBody">
-
-                            <!-- Teachers will appear here -->
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+              <input
+                type="text"
+                id="teacherCnic"
+                placeholder="Enter CNIC"
+                required
+              />
             </div>
 
-        </section>
+            <div class="form-group">
+              <label>Subject</label>
 
+              <input
+                type="text"
+                id="teacherSubject"
+                placeholder="Enter subject"
+                required
+              />
+            </div>
+
+            <button type="submit" class="primary-btn">+ Add Teacher</button>
+          </form>
+        </div>
+
+        <!-- Teachers Table -->
+
+        <div class="table-card">
+          <div class="table-heading">
+            <div>
+              <h2>Teacher List</h2>
+              <p>All registered teachers</p>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>CNIC</th>
+                  <th>Subject</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="teachersTableBody">
+                <!-- Teachers will appear here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
-
 
     <!-- JavaScript -->
 
     <script src="script.js"></script>
-
-</body>
+  </body>
 </html>
