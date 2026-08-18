@@ -285,8 +285,88 @@
       </section>
     </main>
 
+    <!-- Notification -->
+<div id="notification" class="notification"></div>
+
+<!-- Delete Confirmation Modal -->
+<div id="confirmModal" class="modal-overlay">
+
+    <div class="confirm-modal">
+
+        <div class="confirm-icon">🗑️</div>
+
+        <h2>Are you sure?</h2>
+
+        <p id="confirmMessage">
+            Do you really want to delete this record?
+        </p>
+
+        <div class="modal-buttons">
+
+            <button id="cancelDelete" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="confirmDelete" class="confirm-delete-btn">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Edit Modal -->
+
+<div id="editModal" class="modal-overlay">
+
+    <div class="confirm-modal edit-modal">
+
+        <div class="confirm-icon">
+            ✏️
+        </div>
+
+        <h2 id="editModalTitle">
+            Edit Record
+        </h2>
+
+        <form id="editForm">
+
+            <input type="hidden" id="editId">
+
+            <input type="hidden" id="editType">
+
+            <div id="editFields"></div>
+
+            <div class="modal-buttons">
+
+                <button
+                    type="button"
+                    id="cancelEdit"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="edit-save-btn"
+>
+                        💾 Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
     <!-- JavaScript -->
 
     <script src="script.js"></script>
+
   </body>
 </html>

@@ -1,16 +1,22 @@
 {
   "teachers": [
     {
-      "id": 1,
-      "name": "Savaira Zaman",
-      "cnic": "17201-4563726-0",
-      "subject": "Science"
+      "id": 2,
+      "name": "SADAF",
+      "cnic": "1233456565777",
+      "subject": "URDU"
     },
     {
-      "id": 2,
+      "id": 3,
+      "name": "Wasiq",
+      "cnic": "17201-4563726-0",
+      "subject": "CS"
+    },
+    {
+      "id": 4,
       "name": "Ayesha",
       "cnic": "17201-4563726-0",
-      "subject": "Maths"
+      "subject": "Science"
     }
   ],
   "students": [
@@ -18,7 +24,7 @@
       "id": 1,
       "name": "Saim",
       "rollNo": "001",
-      "class": "6th"
+      "class": "7th"
     },
     {
       "id": 2,
@@ -37,6 +43,12 @@
       "name": "Noor-ul-Ain",
       "rollNo": "004",
       "class": "7th"
+    },
+    {
+      "id": 5,
+      "name": "Maria Bente Imran",
+      "rollNo": "006",
+      "class": "10th"
     }
   ]
 }
