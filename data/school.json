@@ -47,8 +47,14 @@
     {
       "id": 5,
       "name": "Maria Bente Imran",
-      "rollNo": "006",
+      "rollNo": "005",
       "class": "10th"
+    },
+    {
+      "id": 6,
+      "name": "Mano",
+      "rollNo": "006",
+      "class": "P.G"
     }
   ]
 }

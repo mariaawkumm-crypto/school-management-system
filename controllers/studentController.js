@@ -1,106 +1,155 @@
-const studentModel = require("../models/studentModel");
+const Student = require("../models/studentModel");
+
 
 // GET all students
-const getStudents = (req, res) => {
-    const students = studentModel.getStudents();
+const getStudents = async (req, res) => {
 
-    res.json(students);
+    try {
+
+        const students = await Student.getAllStudents();
+
+        res.json(students);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to get students"
+        });
+    }
 };
+
 
 // GET student by ID
-const getStudentById = (req, res) => {
-    const students = studentModel.getStudents();
+const getStudent = async (req, res) => {
 
-    const student = students.find(
-        student => student.id == req.params.id
-    );
+    try {
 
-    if (!student) {
-        return res.status(404).json({
-            message: "Student not found"
+        const student =
+            await Student.getStudentById(req.params.id);
+
+        if (!student) {
+
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        res.json(student);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to get student"
         });
     }
-
-    res.json(student);
 };
 
-// ADD student
-const addStudent = (req, res) => {
-    const students = studentModel.getStudents();
 
-    const newStudent = {
-        id: students.length + 1,
-        name: req.body.name,
-        rollNo: req.body.rollNo,
-        class: req.body.class
-    };
+// POST student
+const addStudent = async (req, res) => {
 
-    students.push(newStudent);
+    try {
 
-    studentModel.saveStudents(students);
+        const { name, rollNo, class: studentClass } = req.body;
 
-    res.status(201).json({
-        message: "Student added successfully",
-        student: newStudent
-    });
-};
+        const student =
+            await Student.createStudent(
+                name,
+                rollNo,
+                studentClass
+            );
 
-// UPDATE student
-const updateStudent = (req, res) => {
-    const students = studentModel.getStudents();
+        res.status(201).json({
+            message: "Student added successfully",
+            student
+        });
 
-    const index = students.findIndex(
-        student => student.id == req.params.id
-    );
+    } catch (error) {
 
-    if (index === -1) {
-        return res.status(404).json({
-            message: "Student not found"
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to add student"
         });
     }
-
-    students[index] = {
-        id: students[index].id,
-        name: req.body.name,
-        rollNo: req.body.rollNo,
-        class: req.body.class
-    };
-
-    studentModel.saveStudents(students);
-
-    res.json({
-        message: "Student updated successfully",
-        student: students[index]
-    });
 };
+
+
+// PUT student
+const updateStudent = async (req, res) => {
+
+    try {
+
+        const { name, rollNo, class: studentClass } = req.body;
+
+        const student =
+            await Student.updateStudent(
+                req.params.id,
+                name,
+                rollNo,
+                studentClass
+            );
+
+        if (!student) {
+
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        res.json({
+            message: "Student updated successfully",
+            student
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to update student"
+        });
+    }
+};
+
 
 // DELETE student
-const deleteStudent = (req, res) => {
-    const students = studentModel.getStudents();
+const deleteStudent = async (req, res) => {
 
-    const index = students.findIndex(
-        student => student.id == req.params.id
-    );
+    try {
 
-    if (index === -1) {
-        return res.status(404).json({
-            message: "Student not found"
+        const student =
+            await Student.deleteStudent(req.params.id);
+
+        if (!student) {
+
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        res.json({
+            message: "Student deleted successfully"
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to delete student"
         });
     }
-
-    const deletedStudent = students.splice(index, 1);
-
-    studentModel.saveStudents(students);
-
-    res.json({
-        message: "Student deleted successfully",
-        student: deletedStudent[0]
-    });
 };
+
 
 module.exports = {
     getStudents,
-    getStudentById,
+    getStudent,
     addStudent,
     updateStudent,
     deleteStudent

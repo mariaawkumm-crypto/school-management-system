@@ -1,27 +1,76 @@
-const fs = require("fs");
-const path = require("path");
+const pool = require("../config/db");
 
-const filePath = path.join(__dirname, "../data/school.json");
 
 // Get all teachers
-const getTeachers = () => {
-    const data = fs.readFileSync(filePath, "utf-8");
-    const school = JSON.parse(data);
+const getAllTeachers = async () => {
 
-    return school.teachers;
+    const result = await pool.query(
+        "SELECT * FROM teachers ORDER BY id ASC"
+    );
+
+    return result.rows;
 };
 
-// Save teachers
-const saveTeachers = (teachers) => {
-    const data = fs.readFileSync(filePath, "utf-8");
-    const school = JSON.parse(data);
 
-    school.teachers = teachers;
+// Get teacher by ID
+const getTeacherById = async (id) => {
 
-    fs.writeFileSync(filePath, JSON.stringify(school, null, 2));
+    const result = await pool.query(
+        "SELECT * FROM teachers WHERE id = $1",
+        [id]
+    );
+
+    return result.rows[0];
 };
+
+
+// Add teacher
+const createTeacher = async (name, cnic, subject) => {
+
+    const result = await pool.query(
+        `INSERT INTO teachers (name, cnic, subject)
+         VALUES ($1, $2, $3)
+         RETURNING *`,
+        [name, cnic, subject]
+    );
+
+    return result.rows[0];
+};
+
+
+// Update teacher
+const updateTeacher = async (id, name, cnic, subject) => {
+
+    const result = await pool.query(
+        `UPDATE teachers
+         SET name = $1,
+             cnic = $2,
+             subject = $3
+         WHERE id = $4
+         RETURNING *`,
+        [name, cnic, subject, id]
+    );
+
+    return result.rows[0];
+};
+
+
+// Delete teacher
+const deleteTeacher = async (id) => {
+
+    const result = await pool.query(
+        "DELETE FROM teachers WHERE id = $1 RETURNING *",
+        [id]
+    );
+
+    return result.rows[0];
+};
+
 
 module.exports = {
-    getTeachers,
-    saveTeachers
+    getAllTeachers,
+    getTeacherById,
+    createTeacher,
+    updateTeacher,
+    deleteTeacher
 };

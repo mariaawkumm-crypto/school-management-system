@@ -2,21 +2,28 @@ const express = require("express");
 
 const router = express.Router();
 
-const teacherController = require("../controllers/teacherController");
+const teacherController =
+    require("../controllers/teacherController");
 
-// Get all teachers
+
+// GET all teachers
 router.get("/", teacherController.getTeachers);
 
-// Get teacher by ID
-router.get("/:id", teacherController.getTeacherById);
 
-// Add teacher
+// GET teacher by ID
+router.get("/:id", teacherController.getTeacher);
+
+
+// POST teacher
 router.post("/", teacherController.addTeacher);
 
-// Update teacher
+
+// PUT teacher
 router.put("/:id", teacherController.updateTeacher);
 
-// Delete teacher
+
+// DELETE teacher
 router.delete("/:id", teacherController.deleteTeacher);
+
 
 module.exports = router;

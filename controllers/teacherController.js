@@ -1,106 +1,155 @@
-const teacherModel = require("../models/teacherModel");
+const Teacher = require("../models/teacherModel");
+
 
 // GET all teachers
-const getTeachers = (req, res) => {
-    const teachers = teacherModel.getTeachers();
+const getTeachers = async (req, res) => {
 
-    res.json(teachers);
+    try {
+
+        const teachers = await Teacher.getAllTeachers();
+
+        res.json(teachers);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to get teachers"
+        });
+    }
 };
+
 
 // GET teacher by ID
-const getTeacherById = (req, res) => {
-    const teachers = teacherModel.getTeachers();
+const getTeacher = async (req, res) => {
 
-    const teacher = teachers.find(
-        teacher => teacher.id == req.params.id
-    );
+    try {
 
-    if (!teacher) {
-        return res.status(404).json({
-            message: "Teacher not found"
+        const teacher =
+            await Teacher.getTeacherById(req.params.id);
+
+        if (!teacher) {
+
+            return res.status(404).json({
+                message: "Teacher not found"
+            });
+        }
+
+        res.json(teacher);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to get teacher"
         });
     }
-
-    res.json(teacher);
 };
 
-// ADD teacher
-const addTeacher = (req, res) => {
-    const teachers = teacherModel.getTeachers();
 
-    const newTeacher = {
-        id: teachers.length + 1,
-        name: req.body.name,
-        cnic: req.body.cnic,
-        subject: req.body.subject
-    };
+// POST teacher
+const addTeacher = async (req, res) => {
 
-    teachers.push(newTeacher);
+    try {
 
-    teacherModel.saveTeachers(teachers);
+        const { name, cnic, subject } = req.body;
 
-    res.status(201).json({
-        message: "Teacher added successfully",
-        teacher: newTeacher
-    });
-};
+        const teacher =
+            await Teacher.createTeacher(
+                name,
+                cnic,
+                subject
+            );
 
-// UPDATE teacher
-const updateTeacher = (req, res) => {
-    const teachers = teacherModel.getTeachers();
+        res.status(201).json({
+            message: "Teacher added successfully",
+            teacher
+        });
 
-    const index = teachers.findIndex(
-        teacher => teacher.id == req.params.id
-    );
+    } catch (error) {
 
-    if (index === -1) {
-        return res.status(404).json({
-            message: "Teacher not found"
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to add teacher"
         });
     }
-
-    teachers[index] = {
-        id: teachers[index].id,
-        name: req.body.name,
-        cnic: req.body.cnic,
-        subject: req.body.subject
-    };
-
-    teacherModel.saveTeachers(teachers);
-
-    res.json({
-        message: "Teacher updated successfully",
-        teacher: teachers[index]
-    });
 };
+
+
+// PUT teacher
+const updateTeacher = async (req, res) => {
+
+    try {
+
+        const { name, cnic, subject } = req.body;
+
+        const teacher =
+            await Teacher.updateTeacher(
+                req.params.id,
+                name,
+                cnic,
+                subject
+            );
+
+        if (!teacher) {
+
+            return res.status(404).json({
+                message: "Teacher not found"
+            });
+        }
+
+        res.json({
+            message: "Teacher updated successfully",
+            teacher
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to update teacher"
+        });
+    }
+};
+
 
 // DELETE teacher
-const deleteTeacher = (req, res) => {
-    const teachers = teacherModel.getTeachers();
+const deleteTeacher = async (req, res) => {
 
-    const index = teachers.findIndex(
-        teacher => teacher.id == req.params.id
-    );
+    try {
 
-    if (index === -1) {
-        return res.status(404).json({
-            message: "Teacher not found"
+        const teacher =
+            await Teacher.deleteTeacher(req.params.id);
+
+        if (!teacher) {
+
+            return res.status(404).json({
+                message: "Teacher not found"
+            });
+        }
+
+        res.json({
+            message: "Teacher deleted successfully"
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to delete teacher"
         });
     }
-
-    const deletedTeacher = teachers.splice(index, 1);
-
-    teacherModel.saveTeachers(teachers);
-
-    res.json({
-        message: "Teacher deleted successfully",
-        teacher: deletedTeacher[0]
-    });
 };
+
 
 module.exports = {
     getTeachers,
-    getTeacherById,
+    getTeacher,
     addTeacher,
     updateTeacher,
     deleteTeacher
